@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Nex">
 <meta name="theme-color" content="#14161F">
-<title>Nex Multiverse Scan · v3.20</title>
+<title>Nex Multiverse Scan · v3.21</title>
 <link rel="apple-touch-icon" href="img/isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,14 +100,14 @@ canvas.carta-vista{width:min(62vw,40vh);border-radius:16px}
 .est{display:inline-block;border-radius:8px;padding:1px 8px;font-size:13px;margin-left:6px}
 #chivato{position:fixed;left:14px;bottom:14px;width:46px;height:46px;z-index:9;pointer-events:none;color:#7A5E36;opacity:.5;transition:color .4s,opacity .4s}
 #chivato svg{width:100%;height:100%;display:block}
-#s-inicio .estado-eq{position:absolute;left:12px;top:12px;z-index:5;pointer-events:none;background:rgba(10,12,20,.78);border:1px solid #5a4a2e;border-radius:14px;padding:10px 12px;min-width:230px;text-align:left}
+#s-inicio .estado-eq{position:absolute;left:12px;top:12px;z-index:5;pointer-events:none;background:rgba(10,12,20,.78);border:1px solid #5a4a2e;border-radius:14px;padding:10px 12px;min-width:0;text-align:left}
 .eq-tit{font:700 13px -apple-system,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#E3C685;margin-bottom:8px;display:flex;align-items:center;gap:8px}
 .eq-tit span{font-weight:600;text-transform:none;letter-spacing:0;color:#d8cfbb}
 .eq{display:flex;align-items:center;gap:10px;padding:4px 0}
 .eq .rueda{width:30px;height:30px;flex:none;color:#6b6458}
 .eq .rueda svg{width:100%;height:100%;display:block}
 .eq b{display:block;font:700 14px -apple-system,Arial,sans-serif;color:#efe6d2}
-.eq small{display:block;font:500 12px -apple-system,Arial,sans-serif;color:#bfb6a2}
+.eq small{display:none} /* v3.21: sin detalles; solo engranaje y letra */
 .eq.ok .rueda{color:#4CD07D}.eq.ok .rueda svg{animation:chvGira 6s linear infinite}
 .eq.av .rueda{color:#E3BE6E}.eq.av .rueda svg{animation:chvGira 2s linear infinite}
 .eq.ko .rueda{color:#E0465A}.eq.ko .rueda svg{animation:chvTiembla .5s ease-in-out infinite}
@@ -996,7 +996,7 @@ const eq={ultImp:0,okImp:null};
 /* Semáforo de verificación (v3.15). Si en el portátil está abierto el monitor «nex-estado» (http://localhost:8787), lee el estado real de la Canon (USB + EOS Utility) y de la SELPHY (responde en la red, errores, cola). Si no, usa lo que la app sabe por sí misma. */
 const MONITOR="http://localhost:8787/estado";
 const INICIAL={eqRed:"I",eqCam:"C",eqImp:"P"}; /* v3.20: solo la inicial, para que el panel pase desapercibido */
-function pintaEq(id,clase,titulo,detalle){const e=$(id);if(!e)return;e.className="eq "+clase;e.querySelector("b").textContent=INICIAL[id]||titulo;e.querySelector("small").textContent=detalle||"";}
+function pintaEq(id,clase,titulo,detalle){const e=$(id);if(!e)return;e.className="eq "+clase;e.querySelector("b").textContent=INICIAL[id]||titulo;e.querySelector("small").textContent=detalle||"";e.title=detalle||"";}
 const haceMin=t=>{const m=Math.round((Date.now()-t)/60000);return m<1?"ahora":"hace "+m+" min";};
 async function revisarEquipo(){try{if(!$("s-inicio").classList.contains("on"))return;
   let red=false;try{await fetch("https://generativelanguage.googleapis.com/",{mode:"no-cors",cache:"no-store",signal:AbortSignal.timeout(6000)});red=true;}catch(e){}
